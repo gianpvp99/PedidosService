@@ -1,6 +1,11 @@
 <Solution>
-  <Project Path="PedidosService.Api/PedidosService.Api.csproj" />
-  <Project Path="PedidosService.Application/PedidosService.Application.csproj" />
-  <Project Path="PedidosService.Domain/PedidosService.Domain.csproj" />
-  <Project Path="PedidosService.Infrastructure/PedidosService.Infrastructure.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/PedidosService.Api/PedidosService.Api.csproj" />
+    <Project Path="src/PedidosService.Application/PedidosService.Application.csproj" />
+    <Project Path="src/PedidosService.Domain/PedidosService.Domain.csproj" />
+    <Project Path="src/PedidosService.Infrastructure/PedidosService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PedidosService.UnitTests/PedidosService.UnitTests.csproj" />
+  </Folder>
 </Solution>
