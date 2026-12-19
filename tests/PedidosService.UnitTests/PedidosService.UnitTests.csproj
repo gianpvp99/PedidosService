@@ -23,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\PedidosService.Domain\PedidosService.Domain.csproj" />
     <ProjectReference Include="..\..\src\PedidosService.Application\PedidosService.Application.csproj" />
+    <ProjectReference Include="..\..\src\PedidosService.Infrastructure\PedidosService.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
