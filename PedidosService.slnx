@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/scripts/">
+    <File Path="PedidosService.sql" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/PedidosService.Api/PedidosService.Api.csproj" />
     <Project Path="src/PedidosService.Application/PedidosService.Application.csproj" />
