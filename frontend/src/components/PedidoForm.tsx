@@ -42,7 +42,7 @@ export default function PedidoForm({ token, pedido, onCerrar, onGuardado, onLogo
       if (status === 401) return onLogout()
       if (status === 201 || status === 204) return onGuardado()
 
-      if (status === 409) setError('Ese número de pedido ya está en uso.')
+      if (status === 409) setError('Este número de pedido ya fue utilizado, incluso si el pedido fue eliminado.')
       else if (status === 400) setError('Revisa los datos del pedido.')
       else if (status === 404) setError('El pedido ya no está disponible.')
       else setError('No se pudo guardar el pedido. Inténtalo más tarde.')

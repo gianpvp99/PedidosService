@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from 'react'
 import { iniciarSesion } from '../services/authService'
+import { ArrowRight, Eye, EyeOff, Package } from 'lucide-react'
 
 interface Props {
   onLogin: (token: string) => void
@@ -10,6 +11,7 @@ export default function Login({ onLogin }: Props) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [cargando, setCargando] = useState(false)
+  const [mostrar, setMostrar] = useState(false)
 
   async function ingresar(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -30,13 +32,15 @@ export default function Login({ onLogin }: Props) {
   return (
     <main className="login">
       <form onSubmit={ingresar}>
-        <h1>Gestión de pedidos</h1>
-        <p>Ingresa tus credenciales para continuar</p>
+        <div className="marca"><Package /> PedidosService</div>
+        <h1>Iniciar sesión</h1>
+        <p>Accede a tus pedidos con tu correo y contraseña.</p>
 
         <label htmlFor="email">Correo electrónico</label>
         <input
           id="email"
           type="email"
+          placeholder="nombre@empresa.com"
           value={email}
           onChange={e => setEmail(e.target.value)}
           autoComplete="username"
@@ -44,19 +48,25 @@ export default function Login({ onLogin }: Props) {
         />
 
         <label htmlFor="password">Contraseña</label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={e => setPassword(e.target.value)}
-          autoComplete="current-password"
-          required
-        />
+        <div className="clave">
+          <input
+            id="password"
+            type={mostrar ? 'text' : 'password'}
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            autoComplete="current-password"
+            required
+          />
+          <button type="button" className="icono" onClick={() => setMostrar(!mostrar)}
+            aria-label={mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'}>
+            {mostrar ? <EyeOff /> : <Eye />}
+          </button>
+        </div>
 
         {error && <span className="error" role="alert">{error}</span>}
 
-        <button disabled={cargando}>
-          {cargando ? 'Ingresando...' : 'Iniciar sesión'}
+        <button type="submit" disabled={cargando}>
+          {cargando ? 'Ingresando…' : 'Ingresar'} <ArrowRight />
         </button>
       </form>
     </main>
